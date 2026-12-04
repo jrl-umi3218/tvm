@@ -34,11 +34,11 @@ SchemeAbilities::SchemeAbilities(int numberOfLevels,
   if(numberOfLevels >= 0)
   {
     // if there is not general entry in abilities, then we check that each level has its own entry.
-    if(abilities.count(GeneralLevel) == 0)
+    if(!abilities.contains(GeneralLevel))
     {
       for(int i = 0; i < numberOfLevels; ++i)
       {
-        if(abilities.count(i) == 0)
+        if(!abilities.contains(i))
         {
           std::stringstream s;
           s << "No abilities given for level " << i << "." << std::endl;
@@ -50,7 +50,7 @@ SchemeAbilities::SchemeAbilities(int numberOfLevels,
   else
   {
     // we check that there is a general entry in abilities
-    if(abilities.count(GeneralLevel) == 0)
+    if(!abilities.contains(GeneralLevel))
       throw std::runtime_error("No general level abilities given.");
   }
 }

@@ -104,7 +104,7 @@ public:
   /** Call the function stored at index i */
   inline void update(int i)
   {
-    assert(updates_.count(i));
+    assert(updates_.contains(i));
     updates_[i](*this);
   }
 

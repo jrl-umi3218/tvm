@@ -141,7 +141,7 @@ static void BM_Tasks(benchmark::State & state)
     std::vector<std::vector<double>> ret;
     for(const auto & j : mb.joints())
     {
-      if(b.count(j.name()))
+      if(b.contains(j.name()))
       {
         ret.push_back(b.at(j.name()));
         for(auto & ji : ret.back())

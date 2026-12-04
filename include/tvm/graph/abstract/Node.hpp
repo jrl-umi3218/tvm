@@ -56,7 +56,7 @@ void Node<T>::registerUpdates(EnumT u, void (U::*fn)())
     throw std::runtime_error(ss.str());
   }
   // FIXME Assert? Safe-mode? Allow to overwrite function calls this way?
-  if(updates_.count(static_cast<int>(u)))
+  if(updates_.contains(static_cast<int>(u)))
   {
     throw std::range_error("Attempted to register an update call using an id that was already registered.");
   }
@@ -78,7 +78,7 @@ void Node<T>::addOutputDependency(EnumO o, EnumU u)
     ss << "Output " << U::OutputName(o) << " is disabled within " << U::OutputBaseName;
     throw std::runtime_error(ss.str());
   }
-  if(directDependencies_.count(static_cast<int>(o)))
+  if(directDependencies_.contains(static_cast<int>(o)))
   {
     std::stringstream ss;
     ss << "Output " << U::OutputName(o)
@@ -172,7 +172,7 @@ template<typename U, typename EnumU, typename S, typename EnumO>
 void Node<T>::addInputDependency(EnumU u, S * source, EnumO i)
 {
   static_assert(is_valid_output<S>(EnumO()), "Invalid output for this type of source.");
-  if(inputDependencies_.count(static_cast<int>(u)))
+  if(inputDependencies_.contains(static_cast<int>(u)))
   {
     auto & inputDependency = inputDependencies_[static_cast<int>(u)];
     auto depIt = std::find_if(inputDependency.begin(), inputDependency.end(),
@@ -217,13 +217,13 @@ void Node<T>::checkAddDirectDependency(EnumO o)
     ss << "Output " << U::OutputName(o) << " is disabled within " << U::OutputBaseName;
     throw std::runtime_error(ss.str());
   }
-  if(directDependencies_.count(static_cast<int>(o)))
+  if(directDependencies_.contains(static_cast<int>(o)))
   {
     std::stringstream ss;
     ss << "Output " << U::OutputName(o) << " already has a direct dependency. ";
     throw std::runtime_error(ss.str());
   }
-  if(outputDependencies_.count(static_cast<int>(o)))
+  if(outputDependencies_.contains(static_cast<int>(o)))
   {
     std::stringstream ss;
     ss << "Output " << U::OutputName(o)
