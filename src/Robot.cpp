@@ -52,7 +52,7 @@ Robot::Robot(Clock & clock,
                                            int (rbd::MultiBody::*posMethod)(int) const) {
       for(const auto & qi : bound)
       {
-        if(!jIndexByName.count(qi.first))
+        if(!jIndexByName.contains(qi.first))
         {
           continue;
         }

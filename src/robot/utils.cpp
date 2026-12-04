@@ -34,7 +34,7 @@ std::unique_ptr<Robot> fromURDF(tvm::Clock & clock,
   const auto & jIndexByName = data.mb.jointIndexByName();
   for(const auto & qi : q)
   {
-    if(!jIndexByName.count(qi.first))
+    if(!jIndexByName.contains(qi.first))
     {
       continue;
     }

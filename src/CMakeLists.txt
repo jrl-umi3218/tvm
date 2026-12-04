@@ -291,7 +291,11 @@ set_target_properties(TVM PROPERTIES COMPILE_FLAGS
                                      "-DTVM_EXPORTS -DEIGEN_RUNTIME_NO_MALLOC")
 set_target_properties(TVM PROPERTIES SOVERSION ${PROJECT_VERSION_MAJOR}
                                      VERSION ${PROJECT_VERSION})
-target_compile_features(TVM PUBLIC cxx_std_17)
+target_compile_features(TVM PUBLIC cxx_std_20)
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
+  target_compile_options(TVM PRIVATE -Werror=template-id-cdtor)
+endif()
 
 if(GENERATE_COVERAGE)
   target_compile_options(TVM PRIVATE "--coverage")

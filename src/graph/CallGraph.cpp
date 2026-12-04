@@ -40,7 +40,7 @@ void CallGraph::clear()
 std::vector<int> CallGraph::addOutput(abstract::Outputs * source, int output)
 {
   std::intptr_t ptr = reinterpret_cast<std::intptr_t>(source);
-  if(visited_.count(ptr) && visited_[ptr].count(output))
+  if(visited_.contains(ptr) && visited_[ptr].contains(output))
   {
     return visited_[ptr][output];
   }
@@ -48,20 +48,20 @@ std::vector<int> CallGraph::addOutput(abstract::Outputs * source, int output)
   if(source->is_node_)
   {
     auto node = static_cast<internal::AbstractNode *>(source);
-    if(node->outputDependencies_.count(output))
+    if(node->outputDependencies_.contains(output))
     {
       for(const auto & u : node->outputDependencies_[output])
       {
         callId.push_back(addCall({node, u}));
       }
     }
-    else if(node->directDependencies_.count(output))
+    else if(node->directDependencies_.contains(output))
     {
       const auto & p = node->directDependencies_[output];
       callId = addOutput(p.first, p.second);
     }
   }
-  if(!visited_.count(ptr))
+  if(!visited_.contains(ptr))
   {
     visited_[ptr] = {};
   }
@@ -71,14 +71,14 @@ std::vector<int> CallGraph::addOutput(abstract::Outputs * source, int output)
 
 int CallGraph::addCall(Call c)
 {
-  if(callId_.count(c))
+  if(callId_.contains(c))
   {
     return callId_[c];
   }
   int id = static_cast<int>(dependencyGraph_.addNode());
   callId_[c] = id;
   calls_.push_back(c);
-  if(c.node->internalDependencies_.count(c.id))
+  if(c.node->internalDependencies_.contains(c.id))
   {
     for(auto u : c.node->internalDependencies_[c.id])
     {
@@ -86,7 +86,7 @@ int CallGraph::addCall(Call c)
       dependencyGraph_.addEdge(id, cId);
     }
   }
-  if(c.node->inputDependencies_.count(c.id))
+  if(c.node->inputDependencies_.contains(c.id))
   {
     for(auto i : c.node->inputDependencies_[c.id])
     {

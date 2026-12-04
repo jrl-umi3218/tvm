@@ -68,9 +68,9 @@ Compilation is tested on Linux (gcc/clang), macOS (clang) and Windows (Visual St
 To compile you will need the following tools:
 
  * [Git](https://git-scm.com/)
- * [CMake](https://cmake.org/) >= 3.1.3
+ * [CMake](https://cmake.org/) >= 3.22
  * [doxygen](http://www.doxygen.org)
- * A compiler with C++17 support
+ * A compiler with C++20 support
 
 and the following third-party dependencies:
  * [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) >= 3.2.8
