@@ -8,6 +8,17 @@
     inputs:
     inputs.mc-rtc-nix.lib.mkMcRtcModule inputs (
       { lib, ... }:
+      let
+        cppStandards = [
+          "17"
+          "20"
+        ];
+        mkCppOverlay = std: _final: prev: {
+          tvm = prev.tvm.overrideAttrs {
+            cmakeFlags = (prev.tvm.cmakeFlags or [ ]) ++ [ "-DCMAKE_CXX_STANDARD=${std}" ];
+          };
+        };
+      in
       {
         mc-rtc-nix.overlays.ccache = inputs.ccache-trigger.value;
 
@@ -29,6 +40,7 @@
                 pkgs-final.doxygen-awesome-css
               ];
             };
+          extends = lib.foldl' (acc: std: acc // { "cpp${std}" = mkCppOverlay std; }) { } cppStandards;
         };
       }
     );
